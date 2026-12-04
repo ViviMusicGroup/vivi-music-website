@@ -322,8 +322,8 @@
         const anim = document.body.animate(
           {
             clipPath: [
-              "circle(0px at 50vw 50vh)",
-              `circle(${endRadius}px at 50vw 50vh)`,
+              "circle(0px at 50vw 50dvh)",
+              `circle(${endRadius}px at 50vw 50dvh)`,
             ],
           },
           { duration: 360, easing: "cubic-bezier(0.2, 0, 0, 1)" }

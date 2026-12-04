@@ -1242,13 +1242,14 @@ html.is-entering {
 }
 
 html.is-entering body {
-  clip-path: circle(0px at 50vw 50vh);
+  clip-path: circle(0px at 50vw 50dvh);
 }
 
 /* M3 Expressive Page Loader */
 .m3e-loader {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   z-index: 9998;
   display: grid;
   place-items: center;
@@ -1547,5 +1548,15 @@ html.is-entering body {
   .hero__actions.m3e-btn-group .m3e-btn {
     padding: 0 1.125rem;
     font-size: 0.875rem;
+  }
+
+  .m3e-loader__well {
+    width: 56px;
+    height: 56px;
+  }
+
+  .m3e-loader__shape {
+    width: 32px;
+    height: 32px;
   }
 }
