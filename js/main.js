@@ -343,7 +343,8 @@
       if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const href = link.getAttribute("href") || "";
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) return;
-      if (href.includes(".html") && !href.startsWith(location.pathname.split("/").pop() || "")) {
+      const currentPage = location.pathname.split("/").pop() || "index.html";
+      if (href.includes(".html") && href.split("#")[0] !== currentPage) {
         e.preventDefault();
         sessionStorage.setItem("vivi-nav", "1");
         loader.style.zIndex = "";
