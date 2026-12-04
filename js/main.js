@@ -313,7 +313,7 @@
           });
 
     const runCircularReveal = () => {
-      const endRadius = Math.ceil(Math.hypot(window.innerWidth / 2, window.innerHeight / 2)) + 24;
+      const endRadius = Math.ceil(Math.hypot(window.innerWidth, window.innerHeight));
       loader.classList.remove("is-spinning");
       loader.style.zIndex = "-1";
       loader.classList.add("is-active");
@@ -326,7 +326,7 @@
               `circle(${endRadius}px at 50vw 50vh)`,
             ],
           },
-          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          { duration: 360, easing: "cubic-bezier(0.2, 0, 0, 1)" }
         );
         anim.onfinish = () => {
           loader.style.transition = "none";
