@@ -300,6 +300,14 @@
     loader.innerHTML = '<div class="m3e-loader__well"><div class="m3e-loader__shape"></div></div>';
     document.documentElement.appendChild(loader);
 
+    const waitForLoad = () =>
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            window.addEventListener("load", resolve, { once: true });
+            setTimeout(resolve, 1500);
+          });
+
     const runCircularReveal = () => {
       const endRadius = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
       loader.classList.remove("is-spinning");
@@ -318,19 +326,23 @@
           { duration: 440, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
         );
         anim.onfinish = () => {
-          document.body.classList.remove("is-revealing");
-          loader.classList.remove("is-active");
+          requestAnimationFrame(() => {
+            document.body.classList.remove("is-revealing");
+            loader.classList.remove("is-active");
+          });
         };
       });
     };
 
     if (sessionStorage.getItem("vivi-nav") === "1") {
       sessionStorage.removeItem("vivi-nav");
-      runCircularReveal();
+      loader.style.zIndex = "";
+      loader.classList.add("is-active", "is-spinning");
+      waitForLoad().then(runCircularReveal);
     } else {
       loader.style.zIndex = "";
       loader.classList.add("is-active", "is-spinning");
-      setTimeout(runCircularReveal, 240);
+      Promise.all([waitForLoad(), new Promise((r) => setTimeout(r, 220))]).then(runCircularReveal);
     }
 
     window.addEventListener("online", async () => {

@@ -1229,6 +1229,12 @@ body.is-revealing {
   will-change: clip-path;
 }
 
+html.is-entering .top-bar,
+body.is-revealing .top-bar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 /* M3 Expressive Page Loader (GPU-composited) */
 .m3e-loader {
   position: fixed;
