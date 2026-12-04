@@ -1200,15 +1200,7 @@ img {
   z-index: 9999;
 }
 
-html.is-entering {
-  background-color: var(--m3e-color-primary-container);
-}
-
-html.is-entering body {
-  clip-path: circle(0px at 50vw 50vh);
-}
-
-/* M3 Expressive Page Loader (GPU-composited) */
+/* M3 Expressive Page Loader (100% GPU-composited) */
 .m3e-loader {
   position: fixed;
   inset: 0;
@@ -1218,12 +1210,22 @@ html.is-entering body {
   background: var(--m3e-color-primary-container);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 160ms ease-out;
+  will-change: opacity, transform;
+  transition:
+    opacity 220ms ease-out,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m3e-loader.is-active {
   opacity: 1;
   pointer-events: auto;
+  transform: scale(1);
+}
+
+.m3e-loader.is-leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
 }
 
 .m3e-loader__well {
@@ -1244,7 +1246,7 @@ html.is-entering body {
 }
 
 .m3e-loader.is-active .m3e-loader__shape {
-  animation: m3eSpin 900ms linear infinite;
+  animation: m3eSpin 800ms linear infinite;
 }
 
 @keyframes m3eSpin {

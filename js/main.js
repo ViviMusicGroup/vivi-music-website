@@ -292,7 +292,7 @@
     wasOffline = true;
   });
 
-  // 9. M3 Expressive page-transition & reconnect loader with circular reveal
+  // 9. M3 Expressive page-transition & reconnect loader (GPU-only, zero lag)
   if (!reducedMotion) {
     const loader = document.createElement("div");
     loader.className = "m3e-loader";
@@ -300,46 +300,31 @@
     loader.innerHTML = '<div class="m3e-loader__well"><div class="m3e-loader__shape"></div></div>';
     document.documentElement.appendChild(loader);
 
-    const runCircularReveal = () => {
-      const endRadius = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
-      loader.style.zIndex = "-1";
-      loader.classList.add("is-active");
-      requestAnimationFrame(() => {
-        root.classList.remove("is-entering");
-        const anim = document.body.animate(
-          {
-            clipPath: [
-              "circle(0px at 50vw 50vh)",
-              `circle(${endRadius}px at 50vw 50vh)`,
-            ],
-          },
-          { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-        );
-        anim.onfinish = () => {
-          loader.classList.remove("is-active");
-        };
-      });
+    const dismissLoader = () => {
+      loader.classList.add("is-leaving");
+      loader.classList.remove("is-active");
+      setTimeout(() => loader.classList.remove("is-leaving"), 260);
     };
 
     if (sessionStorage.getItem("vivi-nav") === "1") {
       sessionStorage.removeItem("vivi-nav");
-      runCircularReveal();
-    } else {
-      loader.style.zIndex = "";
       loader.classList.add("is-active");
-      setTimeout(runCircularReveal, 260);
+      requestAnimationFrame(() => dismissLoader());
+    } else {
+      loader.classList.add("is-active");
+      setTimeout(dismissLoader, 240);
     }
 
     window.addEventListener("online", async () => {
       if (!wasOffline) return;
       wasOffline = false;
-      loader.style.zIndex = "";
+      loader.classList.remove("is-leaving");
       loader.classList.add("is-active");
       await Promise.all([
         fetchGitHubStats(),
-        new Promise((r) => setTimeout(r, 250)),
+        new Promise((r) => setTimeout(r, 220)),
       ]);
-      runCircularReveal();
+      dismissLoader();
     });
 
     document.addEventListener("click", (e) => {
@@ -351,15 +336,14 @@
       if (href.includes(".html") && href.split("#")[0] !== currentPage) {
         e.preventDefault();
         sessionStorage.setItem("vivi-nav", "1");
-        loader.style.zIndex = "";
+        loader.classList.remove("is-leaving");
         loader.classList.add("is-active");
         setTimeout(() => {
           window.location.href = href;
-        }, 180);
+        }, 160);
       }
     });
   } else {
-    root.classList.remove("is-entering");
     window.addEventListener("online", () => {
       if (!wasOffline) return;
       wasOffline = false;
