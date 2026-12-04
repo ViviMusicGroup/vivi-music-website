@@ -138,9 +138,9 @@ img {
   height: 60px;
   padding: 0 0.75rem 0 1rem;
   border-radius: var(--m3e-shape-full);
-  background: color-mix(in srgb, var(--m3e-color-surface-container-high) 70%, transparent);
-  backdrop-filter: blur(24px) saturate(1.4);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  background: color-mix(in srgb, var(--m3e-color-surface-container-high) 76%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -583,6 +583,12 @@ img {
 .feature-card:nth-child(3n) .feature-card__icon {
   background: var(--m3e-color-tertiary-container);
   color: var(--m3e-color-on-tertiary-container);
+}
+
+.feature-card > div,
+.work-item > div {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .feature-card__title {
@@ -1224,26 +1230,12 @@ img {
   z-index: 9999;
 }
 
-html.is-entering {
-  background-color: var(--m3e-color-primary-container);
+html.is-entering .m3e-loader {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-html.is-entering body {
-  clip-path: circle(0px at 50vw 50vh);
-  will-change: clip-path;
-}
-
-body.is-revealing {
-  will-change: clip-path;
-}
-
-html.is-entering .top-bar,
-body.is-revealing .top-bar {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* M3 Expressive Page Loader (GPU-composited) */
+/* M3 Expressive Page Loader (self-contained, zero body clip-path) */
 .m3e-loader {
   position: fixed;
   inset: 0;
@@ -1253,6 +1245,7 @@ body.is-revealing .top-bar {
   background: var(--m3e-color-primary-container);
   opacity: 0;
   pointer-events: none;
+  will-change: clip-path, opacity;
   transition: opacity 150ms ease-out;
 }
 
@@ -1402,16 +1395,28 @@ body.is-revealing .top-bar {
   }
 
   .about__actions.m3e-btn-group {
-    grid-auto-columns: max-content;
-    width: auto;
-    max-width: 100%;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+    width: 100%;
   }
 
   .about__actions.m3e-btn-group .m3e-btn {
-    padding: 0 0.75rem;
-    font-size: 0.8125rem;
-    height: 40px;
-    gap: 0.35rem;
+    width: 100%;
+    height: 44px;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+  }
+
+  .about__actions.m3e-btn-group .m3e-btn:first-child {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .about__actions.m3e-btn-group .m3e-btn:not(:first-child):not(:last-child) {
+    border-radius: 0;
+  }
+
+  .about__actions.m3e-btn-group .m3e-btn:last-child {
+    border-radius: 0 0 20px 20px;
   }
 
   .footer__actions.m3e-btn-group {
