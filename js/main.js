@@ -323,7 +323,13 @@
 
     if (sessionStorage.getItem("vivi-nav") === "1") {
       sessionStorage.removeItem("vivi-nav");
+      sessionStorage.setItem("vivi-entered", "1");
       runCircularReveal();
+    } else if (!sessionStorage.getItem("vivi-entered")) {
+      sessionStorage.setItem("vivi-entered", "1");
+      loader.style.zIndex = "";
+      loader.classList.add("is-active");
+      setTimeout(runCircularReveal, 280);
     }
 
     window.addEventListener("online", async () => {
@@ -355,6 +361,7 @@
       }
     });
   } else {
+    root.classList.remove("is-entering");
     window.addEventListener("online", () => {
       if (!wasOffline) return;
       wasOffline = false;
