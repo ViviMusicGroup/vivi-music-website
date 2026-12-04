@@ -1200,12 +1200,20 @@ img {
   z-index: 9999;
 }
 
-html.is-entering .m3e-loader {
-  opacity: 1;
-  pointer-events: auto;
+html.is-entering {
+  background-color: var(--m3e-color-primary-container);
 }
 
-/* M3 Expressive Page Loader */
+html.is-entering body {
+  clip-path: circle(0px at 50vw 50vh);
+  will-change: clip-path;
+}
+
+body.is-revealing {
+  will-change: clip-path;
+}
+
+/* M3 Expressive Page Loader (GPU-composited) */
 .m3e-loader {
   position: fixed;
   inset: 0;
@@ -1215,7 +1223,7 @@ html.is-entering .m3e-loader {
   background: var(--m3e-color-primary-container);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 200ms ease-out;
+  transition: opacity 150ms ease-out;
 }
 
 .m3e-loader.is-active {

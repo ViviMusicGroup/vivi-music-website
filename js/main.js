@@ -292,7 +292,7 @@
     wasOffline = true;
   });
 
-  // 9. Single M3 Expressive loading indicator
+  // 9. M3 Expressive page-transition & reconnect loader with circular reveal
   if (!reducedMotion) {
     const loader = document.createElement("div");
     loader.className = "m3e-loader";
@@ -300,29 +300,49 @@
     loader.innerHTML = '<div class="m3e-loader__well"><div class="m3e-loader__shape"></div></div>';
     document.documentElement.appendChild(loader);
 
-    const hideLoader = () => {
-      root.classList.remove("is-entering");
-      loader.classList.remove("is-active", "is-spinning");
+    const runCircularReveal = () => {
+      const endRadius = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
+      loader.classList.remove("is-spinning");
+      loader.style.zIndex = "-1";
+      loader.classList.add("is-active");
+      document.body.classList.add("is-revealing");
+      requestAnimationFrame(() => {
+        root.classList.remove("is-entering");
+        const anim = document.body.animate(
+          {
+            clipPath: [
+              "circle(0px at 50vw 50vh)",
+              `circle(${endRadius}px at 50vw 50vh)`,
+            ],
+          },
+          { duration: 440, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        anim.onfinish = () => {
+          document.body.classList.remove("is-revealing");
+          loader.classList.remove("is-active");
+        };
+      });
     };
 
     if (sessionStorage.getItem("vivi-nav") === "1") {
       sessionStorage.removeItem("vivi-nav");
-      loader.classList.add("is-active", "is-spinning");
-      requestAnimationFrame(() => setTimeout(hideLoader, 160));
+      runCircularReveal();
     } else {
+      loader.style.zIndex = "";
       loader.classList.add("is-active", "is-spinning");
-      setTimeout(hideLoader, 280);
+      setTimeout(runCircularReveal, 240);
     }
 
     window.addEventListener("online", async () => {
       if (!wasOffline) return;
       wasOffline = false;
+      loader.style.zIndex = "";
       loader.classList.add("is-active", "is-spinning");
       await Promise.all([
         fetchGitHubStats(),
-        new Promise((r) => setTimeout(r, 280)),
+        new Promise((r) => setTimeout(r, 240)),
       ]);
-      hideLoader();
+      runCircularReveal();
     });
 
     document.addEventListener("click", (e) => {
@@ -334,6 +354,7 @@
       if (href.includes(".html") && href.split("#")[0] !== currentPage) {
         e.preventDefault();
         sessionStorage.setItem("vivi-nav", "1");
+        loader.style.zIndex = "";
         loader.classList.add("is-active", "is-spinning");
         setTimeout(() => {
           window.location.href = href;
