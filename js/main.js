@@ -302,7 +302,7 @@
     const loader = document.createElement("div");
     loader.className = "m3e-loader";
     loader.setAttribute("aria-hidden", "true");
-    loader.innerHTML = '<div class="m3e-loader__shape"></div>';
+    loader.innerHTML = '<div class="m3e-loader__well"><div class="m3e-loader__shape"></div></div>';
     document.documentElement.appendChild(loader);
 
     const waitForLoad = () =>
@@ -314,11 +314,11 @@
           });
 
     const runCircularReveal = () => {
-      const shape = loader.querySelector(".m3e-loader__shape");
-      const shapeRect = (shape || loader).getBoundingClientRect();
+      const well = loader.querySelector(".m3e-loader__well");
+      const wellRect = (well || loader).getBoundingClientRect();
       const bodyRect = document.body.getBoundingClientRect();
-      const cx = shapeRect.left + shapeRect.width / 2 - bodyRect.left;
-      const cy = shapeRect.top + shapeRect.height / 2 - bodyRect.top;
+      const cx = wellRect.left + wellRect.width / 2 - bodyRect.left;
+      const cy = wellRect.top + wellRect.height / 2 - bodyRect.top;
       const endRadius = Math.ceil(Math.hypot(window.innerWidth, window.innerHeight));
       loader.classList.remove("is-spinning");
       loader.style.zIndex = "-1";
