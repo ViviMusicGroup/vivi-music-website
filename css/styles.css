@@ -217,6 +217,22 @@ img {
   border-radius: var(--m3e-shape-md);
 }
 
+.m3e-btn-group .m3e-btn:active {
+  border-radius: 0;
+}
+
+.m3e-btn-group .m3e-btn:first-child:active {
+  border-radius: var(--m3e-shape-full) 0 0 var(--m3e-shape-full);
+}
+
+.m3e-btn-group .m3e-btn:last-child:active {
+  border-radius: 0 var(--m3e-shape-full) var(--m3e-shape-full) 0;
+}
+
+.m3e-btn-group .m3e-btn:only-child:active {
+  border-radius: var(--m3e-shape-full);
+}
+
 .m3e-btn--filled {
   background: var(--m3e-color-primary);
   color: var(--m3e-color-on-primary);
@@ -1268,10 +1284,6 @@ body.is-revealing {
     order: -1;
   }
 
-  .editorial-split__aside {
-    position: static;
-  }
-
   .about-panel {
     grid-template-columns: 1fr;
     text-align: left;
@@ -1310,14 +1322,29 @@ body.is-revealing {
     opacity: 1;
   }
 
+  .top-bar {
+    height: 56px;
+    padding: 0 0.5rem 0 0.875rem;
+    gap: 0.5rem;
+  }
+
+  .top-nav {
+    margin-left: auto;
+  }
+
+  .top-nav a {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
   .theme-switch__label,
   .top-bar__actions .m3e-btn {
     display: none;
   }
 
   .theme-switch__btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     padding: 0;
   }
 
@@ -1388,6 +1415,11 @@ body.is-revealing {
     padding: 1.5rem;
   }
 
+  .banner > div:first-child {
+    width: 100%;
+    min-width: 0;
+  }
+
   .banner__actions,
   .banner__actions.m3e-btn-group {
     grid-auto-flow: row;
@@ -1438,43 +1470,17 @@ body.is-revealing {
 
 @media (max-width: 480px) {
   .top-bar-wrap {
-    padding-inline: 0.5rem;
-  }
-
-  .top-bar {
-    height: 54px;
-    padding: 0 0.4rem 0 0.65rem;
-    gap: 0.35rem;
+    padding-inline: 0.75rem;
   }
 
   .brand {
-    font-size: 0.9375rem;
-    gap: 0.4rem;
+    font-size: 1rem;
+    gap: 0.45rem;
   }
 
   .brand__icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .top-nav {
-    gap: 0.125rem;
-  }
-
-  .top-nav a {
-    padding: 0.3rem 0.5rem;
-    font-size: 0.75rem;
-  }
-
-  .theme-switch__btn {
-    width: 32px;
-    height: 32px;
-  }
-
-  .m3e-btn--sm {
-    height: 34px;
-    padding: 0 0.75rem;
-    font-size: 0.75rem;
+    width: 28px;
+    height: 28px;
   }
 
   .roadmap-card {
