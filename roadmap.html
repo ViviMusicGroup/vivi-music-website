@@ -10,7 +10,7 @@
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script>try{if(sessionStorage.getItem("vivi-nav")==="1"||!sessionStorage.getItem("vivi-entered"))document.documentElement.classList.add("is-entering")}catch(e){}</script>
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-entering")}catch(e){}</script>
 </head>
 <body>
   <svg id="shapeDefs" class="shapes-defs" aria-hidden="true" focusable="false"></svg>

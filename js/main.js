@@ -323,13 +323,11 @@
 
     if (sessionStorage.getItem("vivi-nav") === "1") {
       sessionStorage.removeItem("vivi-nav");
-      sessionStorage.setItem("vivi-entered", "1");
       runCircularReveal();
-    } else if (!sessionStorage.getItem("vivi-entered")) {
-      sessionStorage.setItem("vivi-entered", "1");
+    } else {
       loader.style.zIndex = "";
       loader.classList.add("is-active");
-      setTimeout(runCircularReveal, 280);
+      setTimeout(runCircularReveal, 260);
     }
 
     window.addEventListener("online", async () => {
