@@ -296,8 +296,9 @@
     wasOffline = true;
   });
 
-  // 9. M3 Expressive page-transition & reconnect loader with circular reveal
-  if (!reducedMotion) {
+  // 9. M3 Expressive page-transition & reconnect loader with circular reveal (desktop only)
+  const isMobile = window.matchMedia("(max-width: 640px)").matches;
+  if (!reducedMotion && !isMobile) {
     const loader = document.createElement("div");
     loader.className = "m3e-loader";
     loader.setAttribute("aria-hidden", "true");

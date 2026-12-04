@@ -1336,6 +1336,14 @@ html.is-entering .m3e-loader {
     opacity: 1;
   }
 
+  .m3e-loader {
+    display: none;
+  }
+
+  html.is-entering body {
+    clip-path: none;
+  }
+
   .top-bar-wrap {
     position: fixed;
     top: 12px;
