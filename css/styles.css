@@ -1205,23 +1205,17 @@ html.is-entering .m3e-loader {
   pointer-events: auto;
 }
 
-/* M3 Expressive Page Loader (100% GPU transform, zero body clip-path) */
+/* M3 Expressive Page Loader */
 .m3e-loader {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 150vmax;
-  height: 150vmax;
-  transform: translate(-50%, -50%) scale(1);
-  border-radius: 50%;
+  inset: 0;
   z-index: 9998;
   display: grid;
   place-items: center;
   background: var(--m3e-color-primary-container);
   opacity: 0;
   pointer-events: none;
-  will-change: transform, opacity;
-  transition: opacity 150ms ease-out;
+  transition: opacity 200ms ease-out;
 }
 
 .m3e-loader.is-active {

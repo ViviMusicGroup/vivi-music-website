@@ -292,7 +292,7 @@
     wasOffline = true;
   });
 
-  // 9. M3 Expressive page-transition & reconnect loader with circular reveal
+  // 9. Single M3 Expressive loading indicator
   if (!reducedMotion) {
     const loader = document.createElement("div");
     loader.className = "m3e-loader";
@@ -300,43 +300,29 @@
     loader.innerHTML = '<div class="m3e-loader__well"><div class="m3e-loader__shape"></div></div>';
     document.documentElement.appendChild(loader);
 
-    const runCircularReveal = () => {
-      loader.classList.remove("is-spinning");
-      loader.classList.add("is-active");
+    const hideLoader = () => {
       root.classList.remove("is-entering");
-      const anim = loader.animate(
-        {
-          transform: [
-            "translate(-50%, -50%) scale(1)",
-            "translate(-50%, -50%) scale(0)",
-          ],
-        },
-        { duration: 380, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-      );
-      anim.onfinish = () => {
-        loader.classList.remove("is-active");
-      };
+      loader.classList.remove("is-active", "is-spinning");
     };
 
     if (sessionStorage.getItem("vivi-nav") === "1") {
       sessionStorage.removeItem("vivi-nav");
-      runCircularReveal();
-    } else {
-      loader.style.zIndex = "";
       loader.classList.add("is-active", "is-spinning");
-      setTimeout(runCircularReveal, 240);
+      requestAnimationFrame(() => setTimeout(hideLoader, 160));
+    } else {
+      loader.classList.add("is-active", "is-spinning");
+      setTimeout(hideLoader, 280);
     }
 
     window.addEventListener("online", async () => {
       if (!wasOffline) return;
       wasOffline = false;
-      loader.style.zIndex = "";
       loader.classList.add("is-active", "is-spinning");
       await Promise.all([
         fetchGitHubStats(),
-        new Promise((r) => setTimeout(r, 240)),
+        new Promise((r) => setTimeout(r, 280)),
       ]);
-      runCircularReveal();
+      hideLoader();
     });
 
     document.addEventListener("click", (e) => {
@@ -348,7 +334,6 @@
       if (href.includes(".html") && href.split("#")[0] !== currentPage) {
         e.preventDefault();
         sessionStorage.setItem("vivi-nav", "1");
-        loader.style.zIndex = "";
         loader.classList.add("is-active", "is-spinning");
         setTimeout(() => {
           window.location.href = href;
