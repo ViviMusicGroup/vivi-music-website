@@ -313,6 +313,11 @@
           });
 
     const runCircularReveal = () => {
+      const well = loader.querySelector(".m3e-loader__well");
+      const wellRect = (well || loader).getBoundingClientRect();
+      const bodyRect = document.body.getBoundingClientRect();
+      const cx = wellRect.left + wellRect.width / 2 - bodyRect.left;
+      const cy = wellRect.top + wellRect.height / 2 - bodyRect.top;
       const endRadius = Math.ceil(Math.hypot(window.innerWidth, window.innerHeight));
       loader.classList.remove("is-spinning");
       loader.style.zIndex = "-1";
@@ -322,8 +327,8 @@
         const anim = document.body.animate(
           {
             clipPath: [
-              "circle(0px at 50vw 50dvh)",
-              `circle(${endRadius}px at 50vw 50dvh)`,
+              `circle(0px at ${cx}px ${cy}px)`,
+              `circle(${endRadius}px at ${cx}px ${cy}px)`,
             ],
           },
           { duration: 360, easing: "cubic-bezier(0.2, 0, 0, 1)" }
