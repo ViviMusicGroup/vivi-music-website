@@ -11,6 +11,7 @@ html {
   font-family: var(--m3e-font-plain);
   background-color: var(--m3e-color-background);
   color: var(--m3e-color-on-background);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -19,7 +20,7 @@ body {
   min-height: 100vh;
   background-color: var(--m3e-color-background);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--m3e-spring-fast), color var(--m3e-spring-fast);
 }
 
@@ -1300,6 +1301,10 @@ html.is-entering body {
 }
 
 @media (max-width: 640px) {
+  .reveal {
+    opacity: 1;
+  }
+
   .theme-switch__label,
   .top-bar__actions .m3e-btn {
     display: none;
