@@ -301,27 +301,21 @@
     document.documentElement.appendChild(loader);
 
     const runCircularReveal = () => {
-      const endRadius = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
       loader.classList.remove("is-spinning");
-      loader.style.zIndex = "-1";
       loader.classList.add("is-active");
-      document.body.classList.add("is-revealing");
-      requestAnimationFrame(() => {
-        root.classList.remove("is-entering");
-        const anim = document.body.animate(
-          {
-            clipPath: [
-              "circle(0px at 50vw 50vh)",
-              `circle(${endRadius}px at 50vw 50vh)`,
-            ],
-          },
-          { duration: 440, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-        );
-        anim.onfinish = () => {
-          document.body.classList.remove("is-revealing");
-          loader.classList.remove("is-active");
-        };
-      });
+      root.classList.remove("is-entering");
+      const anim = loader.animate(
+        {
+          transform: [
+            "translate(-50%, -50%) scale(1)",
+            "translate(-50%, -50%) scale(0)",
+          ],
+        },
+        { duration: 380, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
+      );
+      anim.onfinish = () => {
+        loader.classList.remove("is-active");
+      };
     };
 
     if (sessionStorage.getItem("vivi-nav") === "1") {

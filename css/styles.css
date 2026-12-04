@@ -1200,29 +1200,27 @@ img {
   z-index: 9999;
 }
 
-html.is-entering {
-  background-color: var(--m3e-color-primary-container);
+html.is-entering .m3e-loader {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-html.is-entering body {
-  clip-path: circle(0px at 50vw 50vh);
-  will-change: clip-path;
-}
-
-body.is-revealing {
-  will-change: clip-path;
-}
-
-/* M3 Expressive Page Loader (GPU-composited) */
+/* M3 Expressive Page Loader (100% GPU transform, zero body clip-path) */
 .m3e-loader {
   position: fixed;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 50%;
   z-index: 9998;
   display: grid;
   place-items: center;
   background: var(--m3e-color-primary-container);
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
   transition: opacity 150ms ease-out;
 }
 
