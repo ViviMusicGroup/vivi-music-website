@@ -1237,12 +1237,20 @@ html.is-theming *::after {
   will-change: clip-path;
 }
 
-html.is-entering .m3e-loader {
-  opacity: 1;
-  pointer-events: auto;
+html.is-entering {
+  background-color: var(--m3e-color-primary-container);
 }
 
-/* M3 Expressive Page Loader (self-contained, zero body clip-path) */
+html.is-entering body {
+  clip-path: circle(0px at 50vw 50vh);
+  will-change: clip-path;
+}
+
+body.is-revealing {
+  will-change: clip-path;
+}
+
+/* M3 Expressive Page Loader */
 .m3e-loader {
   position: fixed;
   inset: 0;
@@ -1252,7 +1260,6 @@ html.is-entering .m3e-loader {
   background: var(--m3e-color-primary-container);
   opacity: 0;
   pointer-events: none;
-  will-change: clip-path, opacity;
   transition: opacity 150ms ease-out;
 }
 
