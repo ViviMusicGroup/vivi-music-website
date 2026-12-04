@@ -1343,6 +1343,17 @@ body.is-revealing {
     opacity: 1;
   }
 
+  .top-bar-wrap {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+  }
+
+  main {
+    padding-top: 68px;
+  }
+
   .top-bar {
     height: 56px;
     padding: 0 0.5rem 0 0.875rem;
