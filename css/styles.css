@@ -1243,11 +1243,6 @@ html.is-entering {
 
 html.is-entering body {
   clip-path: circle(0px at 50vw 50vh);
-  will-change: clip-path;
-}
-
-body.is-revealing {
-  will-change: clip-path;
 }
 
 /* M3 Expressive Page Loader */

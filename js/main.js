@@ -313,11 +313,10 @@
           });
 
     const runCircularReveal = () => {
-      const endRadius = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
+      const endRadius = Math.ceil(Math.hypot(window.innerWidth / 2, window.innerHeight / 2)) + 24;
       loader.classList.remove("is-spinning");
       loader.style.zIndex = "-1";
       loader.classList.add("is-active");
-      document.body.classList.add("is-revealing");
       requestAnimationFrame(() => {
         root.classList.remove("is-entering");
         const anim = document.body.animate(
@@ -327,11 +326,14 @@
               `circle(${endRadius}px at 50vw 50vh)`,
             ],
           },
-          { duration: 440, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
         );
         anim.onfinish = () => {
-          document.body.classList.remove("is-revealing");
+          loader.style.transition = "none";
           loader.classList.remove("is-active");
+          requestAnimationFrame(() => {
+            loader.style.transition = "";
+          });
         };
       });
     };
