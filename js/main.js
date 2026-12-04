@@ -48,25 +48,29 @@
         Math.max(y, window.innerHeight - y)
       );
 
+      root.classList.add("is-theming");
       const transition = document.startViewTransition(() => {
         applyTheme(next);
       });
 
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 500,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        );
-      });
+      transition.ready
+        .then(() => {
+          const anim = document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 400,
+              easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+          anim.onfinish = () => root.classList.remove("is-theming");
+        })
+        .catch(() => root.classList.remove("is-theming"));
     });
   });
 

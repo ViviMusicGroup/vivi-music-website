@@ -1220,6 +1220,12 @@ img {
 }
 
 /* Smooth circular theme flow transition */
+html.is-theming *,
+html.is-theming *::before,
+html.is-theming *::after {
+  transition: none !important;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -1228,6 +1234,7 @@ img {
 
 ::view-transition-new(root) {
   z-index: 9999;
+  will-change: clip-path;
 }
 
 html.is-entering .m3e-loader {
