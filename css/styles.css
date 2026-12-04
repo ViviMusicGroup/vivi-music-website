@@ -1270,19 +1270,10 @@ html.is-entering .m3e-loader {
   pointer-events: auto;
 }
 
-.m3e-loader__well {
-  display: grid;
-  place-items: center;
-  width: 68px;
-  height: 68px;
-  border-radius: var(--m3e-shape-full);
-  background: var(--m3e-color-primary);
-}
-
 .m3e-loader__shape {
-  width: 38px;
-  height: 38px;
-  background: var(--m3e-color-on-primary);
+  width: 48px;
+  height: 48px;
+  background: var(--m3e-color-primary);
   clip-path: url(#flower);
   will-change: transform;
 }
@@ -1556,13 +1547,8 @@ html.is-entering .m3e-loader {
     font-size: 0.875rem;
   }
 
-  .m3e-loader__well {
-    width: 56px;
-    height: 56px;
-  }
-
   .m3e-loader__shape {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
   }
 }
