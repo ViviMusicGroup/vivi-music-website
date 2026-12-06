@@ -153,8 +153,7 @@
         .then((r) => (r.ok ? r.json() : null))
         .then((repo) => {
           if (repo?.stargazers_count && starsEl) {
-            starsEl.textContent = `· ${repo.stargazers_count.toLocaleString()}`;
-            starsEl.hidden = false;
+            starsEl.textContent = repo.stargazers_count.toLocaleString();
           }
         })
         .catch(() => {}),
@@ -305,13 +304,17 @@
     loader.innerHTML = '<div class="m3e-loader__well"><div class="m3e-loader__shape"></div></div>';
     document.documentElement.appendChild(loader);
 
-    const waitForLoad = () =>
-      document.readyState === "complete"
-        ? Promise.resolve()
-        : new Promise((resolve) => {
-            window.addEventListener("load", resolve, { once: true });
-            setTimeout(resolve, 1500);
-          });
+    const waitForLoad = () => {
+      const pageLoad =
+        document.readyState === "complete"
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              window.addEventListener("load", resolve, { once: true });
+              setTimeout(resolve, 1500);
+            });
+      const fontsLoad = document.fonts ? document.fonts.ready : Promise.resolve();
+      return Promise.all([pageLoad, fontsLoad]);
+    };
 
     const runCircularReveal = () => {
       const well = loader.querySelector(".m3e-loader__well");
