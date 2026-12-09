@@ -17,28 +17,12 @@
   </p>
 
   <p>
-    <a href="#-preview">Preview</a> •
     <a href="#-design--features">Design & Features</a> •
     <a href="#-pages">Pages</a> •
     <a href="#-project-structure">Structure</a> •
     <a href="#-local-preview">Local Preview</a>
   </p>
 </div>
-
----
-
-## 📱 Preview
-
-> Featured Android app screens showcased on the landing page:
-
-<table>
-  <tr>
-    <td align="center"><img src="assets/screenshots/1.png" alt="VIVI Music Screenshot 1" width="180" /></td>
-    <td align="center"><img src="assets/screenshots/2.png" alt="VIVI Music Screenshot 2" width="180" /></td>
-    <td align="center"><img src="assets/screenshots/3.png" alt="VIVI Music Screenshot 3" width="180" /></td>
-    <td align="center"><img src="assets/screenshots/4.png" alt="VIVI Music Screenshot 4" width="180" /></td>
-  </tr>
-</table>
 
 ---
 
